@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans</title>
+    <style>
+        /* CSS3 Custom Properties for Reusability */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success-color: #10b981;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --background: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --border-radius: 0.5rem;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: var(--spacing-lg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Reusable Pricing Card Component */
+        .pricing-card {
+            width: 100%;
+            max-width: 320px;
+            background-color: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+            text-align: left;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .pricing-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card__header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .pricing-card__title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .pricing-card__price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--success-color);
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .pricing-card__price-amount {
+            font-size: 2rem;
+        }
+
+        .pricing-card__features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .pricing-card__feature {
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .pricing-card__feature::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .pricing-card__feature:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-card__button {
+            background: var(--primary-color);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: var(--spacing-xs);
+        }
+
+        .pricing-card__button:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        .pricing-card__button:active {
+            transform: scale(0.98);
+        }
+
+        /* Container for multiple cards */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* Variant Modifiers */
+        .pricing-card--featured {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card--featured .pricing-card__button {
+            background: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card--featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Reusable Pricing Card Component -->
+        <article class="pricing-card">
+            <header class="pricing-card__header">
+                <h2 class="pricing-card__title">Basic Plan</h2>
+                <div class="pricing-card__price">
+                    <span class="pricing-card__price-amount">$9.99</span>
+                    <span>/month</span>
+                </div>
+            </header>
+            <ul class="pricing-card__features">
+                <li class="pricing-card__feature">1 GB Storage</li>
+                <li class="pricing-card__feature">Basic Support</li>
+                <li class="pricing-card__feature">All Core Features</li>
+            </ul>
+            <button class="pricing-card__button" type="button">Start Trial</button>
+        </article>
+
+        <!-- Example: Additional reusable card -->
+        <article class="pricing-card pricing-card--featured">
+            <header class="pricing-card__header">
+                <h2 class="pricing-card__title">Pro Plan</h2>
+                <div class="pricing-card__price">
+                    <span class="pricing-card__price-amount">$19.99</span>
+                    <span>/month</span>
+                </div>
+            </header>
+            <ul class="pricing-card__features">
+                <li class="pricing-card__feature">10 GB Storage</li>
+                <li class="pricing-card__feature">Priority Support</li>
+                <li class="pricing-card__feature">Advanced Features</li>
+                <li class="pricing-card__feature">API Access</li>
+            </ul>
+            <button class="pricing-card__button" type="button">Start Trial</button>
+        </article>
+
+        <!-- Example: Another reusable card -->
+        <article class="pricing-card">
+            <header class="pricing-card__header">
+                <h2 class="pricing-card__title">Enterprise Plan</h2>
+                <div class="pricing-card__price">
+                    <span class="pricing-card__price-amount">$49.99</span>
+                    <span>/month</span>
+                </div>
+            </header>
+            <ul class="pricing-card__features">
+                <li class="pricing-card__feature">Unlimited Storage</li>
+                <li class="pricing-card__feature">24/7 Support</li>
+                <li class="pricing-card__feature">All Features</li>
+                <li class="pricing-card__feature">Custom Integration</li>
+                <li class="pricing-card__feature">Dedicated Manager</li>
+            </ul>
+            <button class="pricing-card__button" type="button">Contact Sales</button>
+        </article>
+    </div>
+</body>
+</html>
